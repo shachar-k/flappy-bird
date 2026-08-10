@@ -3,11 +3,17 @@ using UnityEngine;
 [RequireComponent(typeof(Collider), typeof(Rigidbody))]
 public class Bird : MonoBehaviour
 {
+private const float JUMP_DURATION = 0.4f;
+
     #region DataMember
 
-    private float fallSpeed = 0.02f;
-    private float jumpSpeed = 2;
-    private Rigidbody rb;
+    [SerializeField]
+    private float fallSpeed = 5;
+    [SerializeField]
+    private float jumpSpeed = 4;
+    private bool isJumping = false;
+    private float jumpStartTime = 0;
+    private Rigidbody rigidBody;
 
     #endregion
 
@@ -16,25 +22,33 @@ public class Bird : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        this.rb = this.GetComponent<Rigidbody>();
-        this.rb.useGravity = false;
-        this.Reset();
+        Init();
+    }
+
+    void Awake()
+    {
+        Init();
     }
 
     // Update is called once per frame
     void Update()
+    {
+        this.CheckMovement();
+    }
+
+    void FixedUpdate()
     {
         this.Move();
     }
 
     public void SetGravity()
     {
-        this.rb.useGravity = true;
+        this.rigidBody.useGravity = true;
     }
 
     private void Reset()
     {
-        this.rb.useGravity = false;
+        this.rigidBody.useGravity = false;
         this.transform.position = new Vector3(-5, 0, 0);
     }
 
@@ -45,28 +59,33 @@ public class Bird : MonoBehaviour
             return;
         }
 
-        Vector3 movement = this.GetMovement();
-        Vector3 newPosition = this.transform.position + movement;
-        this.rb.MovePosition(newPosition);
-        this.GameManager.camera.transform.position += new Vector3(movement.x, 0, 0);
+        this.rigidBody.linearVelocity = Vector3.right + (this.isJumping ? Vector3.up * this.jumpSpeed : Vector3.down * this.fallSpeed);
+        Vector3 prevPos =  this.GameManager.camera.transform.position ;
+        this.GameManager.camera.transform.position = new Vector3(this.transform.position.x, prevPos.y, prevPos.z);
     }
 
-    private Vector3 GetMovement()
+    private void CheckMovement()
     {
-        ///Vector3 movement = (Vector3.down + Vector3.right) * this.fallSpeed;
-        Vector3 movement = ( Vector3.right) * this.fallSpeed;
-
-
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            movement += Vector3.up * jumpSpeed;
+            this.isJumping = true;
+            this.jumpStartTime = Time.time;
         }
-
-        return movement;
+        else if (Time.time - this.jumpStartTime > JUMP_DURATION)
+        {
+            this.isJumping = false;
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log(other.gameObject.tag);
+    }
+
+    private void Init()
+    {
+        this.rigidBody = this.GetComponent<Rigidbody>();
+        this.rigidBody.useGravity = false;
+        this.Reset();
     }
 }
