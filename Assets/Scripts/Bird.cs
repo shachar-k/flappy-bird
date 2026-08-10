@@ -1,9 +1,11 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Collider), typeof(Rigidbody))]
-public class Bird : MonoBehaviour
+public class BirdController : MonoBehaviour
 {
-private const float JUMP_DURATION = 0.4f;
+    private const float JUMP_DURATION = 0.4f;
+    private const string PIPE_TAG = "Pipe";
+    private const string SCORE_TAG = "score";
 
     #region DataMember
 
@@ -11,13 +13,19 @@ private const float JUMP_DURATION = 0.4f;
     private float fallSpeed = 5;
     [SerializeField]
     private float jumpSpeed = 4;
+    public Vector3 initailPosition = new Vector3(-5, 0, 0);
     private bool isJumping = false;
-    private float jumpStartTime = 0;
     private Rigidbody rigidBody;
 
     #endregion
 
+    #region Properties
+
     public GameManager GameManager { get; set; }
+    private float JumpStartTime { get; set; } = 0;
+    private float lastScoreTime { get; set; } = 0;
+    #endregion
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,10 +54,10 @@ private const float JUMP_DURATION = 0.4f;
         this.rigidBody.useGravity = true;
     }
 
-    private void Reset()
+    public void Reset()
     {
         this.rigidBody.useGravity = false;
-        this.transform.position = new Vector3(-5, 0, 0);
+        this.transform.position = this.initailPosition;
     }
 
     private void Move()
@@ -60,8 +68,6 @@ private const float JUMP_DURATION = 0.4f;
         }
 
         this.rigidBody.linearVelocity = Vector3.right + (this.isJumping ? Vector3.up * this.jumpSpeed : Vector3.down * this.fallSpeed);
-        Vector3 prevPos =  this.GameManager.camera.transform.position ;
-        this.GameManager.camera.transform.position = new Vector3(this.transform.position.x, prevPos.y, prevPos.z);
     }
 
     private void CheckMovement()
@@ -69,9 +75,9 @@ private const float JUMP_DURATION = 0.4f;
         if (Input.GetKeyDown(KeyCode.Space))
         {
             this.isJumping = true;
-            this.jumpStartTime = Time.time;
+            this.JumpStartTime = Time.time;
         }
-        else if (Time.time - this.jumpStartTime > JUMP_DURATION)
+        else if (Time.time - this.JumpStartTime > JUMP_DURATION)
         {
             this.isJumping = false;
         }
@@ -80,6 +86,16 @@ private const float JUMP_DURATION = 0.4f;
     private void OnTriggerEnter(Collider other)
     {
         Debug.Log(other.gameObject.tag);
+
+        if (other.gameObject.CompareTag(PIPE_TAG)) // Hit pipe
+        {
+            this.GameManager.GameOver();
+        }
+        else if (other.gameObject.CompareTag(SCORE_TAG) && Time.time - this.lastScoreTime > 1f) // after pipe
+        {
+            this.lastScoreTime = Time.time;
+            this.GameManager.AddScore();
+        }
     }
 
     private void Init()
