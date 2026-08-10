@@ -43,12 +43,34 @@ public class GameManager : MonoBehaviour
     void FixedUpdate()
     {
         Vector3 prevPos = this.camera.transform.position;
-        this.camera.transform.position = new Vector3(this.bird.transform.position.x, prevPos.y, prevPos.z);
+        Vector3 newPos = new(this.bird.transform.position.x, prevPos.y, prevPos.z);
+        this.camera.transform.position = newPos;
     }
 
     public bool IsRunning()
     {
         return this.GameState == GameStateEnum.Running;
+    }
+
+    public Bounds GetCameraBounds(float zDepth)
+    {
+        if (this.camera == null)
+        {
+            return new Bounds();
+        }
+
+        if (this.camera.orthographic)
+        {
+            float height = 2f * this.camera.orthographicSize;
+            float width = height * this.camera.aspect;
+            Vector3 center = this.camera.transform.position;
+            return new Bounds(center, new Vector3(width, height, 1000f));
+        }
+
+        float distance = zDepth - this.camera.transform.position.z;
+        Vector3 bottomLeft = this.camera.ViewportToWorldPoint(new Vector3(0f, 0f, distance));
+        Vector3 topRight = this.camera.ViewportToWorldPoint(new Vector3(1f, 1f, distance));
+        return new Bounds((bottomLeft + topRight) * 0.5f, topRight - bottomLeft);
     }
 
     public void GameOver()
