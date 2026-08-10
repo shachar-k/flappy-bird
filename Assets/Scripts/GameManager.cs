@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -18,6 +19,10 @@ public class GameManager : MonoBehaviour
     public GameObject pipePrefab;
     [SerializeField]
     public Camera camera;
+    [SerializeField]
+    public GameObject scoreText; 
+    [SerializeField] 
+    public GameObject titleText;  
     private List<GameObject> pipes = new List<GameObject>();
 
     #endregion
@@ -27,11 +32,15 @@ public class GameManager : MonoBehaviour
     private int Score { get; set; } = 0;
     private int HighScore { get; set; } = 0;
     private GameStateEnum GameState { get; set; } = GameStateEnum.Start;
+    private float GameOverTime { get; set; } = 0;
     #endregion
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         this.bird.GetComponent<BirdController>().GameManager = this;
+        this.GetComponent<Canvas>().worldCamera = this.camera;
+        PrepareForStart();
     }
 
     // Update is called once per frame
@@ -42,6 +51,13 @@ public class GameManager : MonoBehaviour
 
     void FixedUpdate()
     {
+         if(this.GameState == GameStateEnum.End && Time.time - this.GameOverTime > 10)
+        {
+            this.GameState = GameStateEnum.Start;
+            this.bird.SetActive(false);
+            PrepareForStart();
+        }
+
         Vector3 prevPos = this.camera.transform.position;
         Vector3 newPos = new(this.bird.transform.position.x, prevPos.y, prevPos.z);
         this.camera.transform.position = newPos;
@@ -82,6 +98,9 @@ public class GameManager : MonoBehaviour
         this.bird.SetActive(false);
         this.HighScore = Mathf.Max(this.HighScore, this.Score);
         this.Score = 0;
+        this.scoreText.SetActive(false);
+        this.titleText.SetActive(true);
+        SetText(this.titleText, $"Game Over! High Score: {this.HighScore}");
     }
 
     public void AddScore()
@@ -89,6 +108,7 @@ public class GameManager : MonoBehaviour
         this.Score++;
         Debug.Log($"Score: {this.Score}, High Score: {this.HighScore}");
         this.SpawnPipe(this.pipes.Count);
+        SetText(this.scoreText, $"Score: {this.Score}");
 
         if (this.Score > 5)
         {
@@ -105,6 +125,9 @@ public class GameManager : MonoBehaviour
             this.bird.SetActive(true);
             this.GameState = GameStateEnum.Running;
             this.bird.GetComponent<BirdController>().SetGravity();
+            this.scoreText.SetActive(true);
+            this.titleText.SetActive(false);
+            SetText(this.scoreText, "Score: 0");
         }
     }
 
@@ -118,7 +141,22 @@ public class GameManager : MonoBehaviour
 
     private void SpawnPipe(int i)
     {
-        GameObject pipe = Instantiate(this.pipePrefab, new Vector3(this.bird.GetComponent<BirdController>().initailPosition.x + 5 + (i * PIPE_DISTANCE), Random.Range(-PIPE_HEIGHT, PIPE_HEIGHT), 0), Quaternion.identity);
+        GameObject pipe = Instantiate(this.pipePrefab, new Vector3(this.bird.GetComponent<BirdController>().initailPosition.x + 10 + (i * PIPE_DISTANCE), Random.Range(-PIPE_HEIGHT, PIPE_HEIGHT), 0), Quaternion.identity);
         this.pipes.Add(pipe);
+    }
+
+    private static void SetText(GameObject textComponent, string text)
+    {
+        if (textComponent != null)
+        {
+            textComponent.GetComponent<TextMeshProUGUI>().text = text;
+        }
+    }
+
+       private void PrepareForStart()
+    {
+        this.scoreText.SetActive(false);
+        this.titleText.SetActive(true);
+        SetText(this.titleText, "Press Space to Start");
     }
 }
