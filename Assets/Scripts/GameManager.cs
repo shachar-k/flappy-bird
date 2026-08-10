@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
         if (this.gameState == GameStateEnum.Start && Input.GetKeyDown(KeyCode.Space))
         {
             this.gameState = GameStateEnum.Running;
+            this.bird.GetComponent<Bird>().SetGravity();
         }
     }
 
