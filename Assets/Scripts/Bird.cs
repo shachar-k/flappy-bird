@@ -75,6 +75,10 @@ public class BirdController : MonoBehaviour
         {
             this.rigidBody.linearVelocity = Vector3.right + (Vector3.down * this.fallSpeed);
         }
+        else if (birdBounds.max.y < cameraBounds.min.y)
+        {
+            this.GameManager.GameOver();
+        }
         else
         {
             this.rigidBody.linearVelocity = Vector3.right + (this.isJumping ? Vector3.up * this.jumpSpeed : Vector3.down * this.fallSpeed);

@@ -51,7 +51,7 @@ public class GameManager : MonoBehaviour
 
     void FixedUpdate()
     {
-         if(this.GameState == GameStateEnum.End && Time.time - this.GameOverTime > 10)
+         if(this.GameState == GameStateEnum.End && Time.time - this.GameOverTime > 3)
         {
             this.GameState = GameStateEnum.Start;
             this.bird.SetActive(false);
@@ -98,6 +98,7 @@ public class GameManager : MonoBehaviour
         this.bird.SetActive(false);
         this.HighScore = Mathf.Max(this.HighScore, this.Score);
         this.Score = 0;
+        this.GameOverTime = Time.time;
         this.scoreText.SetActive(false);
         this.titleText.SetActive(true);
         SetText(this.titleText, $"Game Over! High Score: {this.HighScore}");
