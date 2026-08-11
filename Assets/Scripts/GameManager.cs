@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
 
     private const int PIPE_DISTANCE = 8;
     private const float PIPE_HEIGHT = 4f;
+    private const int PIPE_COUNT = 5;
 
     #endregion
 
@@ -108,10 +109,10 @@ public class GameManager : MonoBehaviour
     {
         this.Score++;
         Debug.Log($"Score: {this.Score}, High Score: {this.HighScore}");
-        this.SpawnPipe(this.pipes.Count);
+        this.SpawnPipe(PIPE_COUNT + this.Score - 1);
         SetText(this.scoreText, $"Score: {this.Score}");
 
-        if (this.Score > 5)
+        if (this.Score > PIPE_COUNT)
         {
             Destroy(this.pipes[0]);
             this.pipes.RemoveAt(0);
@@ -140,7 +141,7 @@ public class GameManager : MonoBehaviour
 
     private void SpawnPipes()
     {
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < PIPE_COUNT; i++)
         {
             SpawnPipe(i);
         }
