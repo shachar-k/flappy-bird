@@ -22,7 +22,6 @@ public class BirdController : MonoBehaviour
     #region Properties
 
     public GameManager GameManager { get; set; }
-    private Camera GameCamera { get; set; }
     private float JumpStartTime { get; set; } = 0;
     private float lastScoreTime { get; set; } = 0;
     #endregion
@@ -70,10 +69,11 @@ public class BirdController : MonoBehaviour
 
         Bounds cameraBounds = this.GameManager.GetCameraBounds(this.transform.position.z);
         Bounds birdBounds = this.GetComponent<Collider>().bounds;
+        Vector3 right = Vector3.right *3;
 
         if (birdBounds.min.y > cameraBounds.max.y)
         {
-            this.rigidBody.linearVelocity = Vector3.right + (Vector3.down * this.fallSpeed);
+            this.rigidBody.linearVelocity = right + (Vector3.down * this.fallSpeed);
         }
         else if (birdBounds.max.y < cameraBounds.min.y)
         {
@@ -81,9 +81,8 @@ public class BirdController : MonoBehaviour
         }
         else
         {
-            this.rigidBody.linearVelocity = Vector3.right + (this.isJumping ? Vector3.up * this.jumpSpeed : Vector3.down * this.fallSpeed);
+            this.rigidBody.linearVelocity = right + (this.isJumping ? Vector3.up * this.jumpSpeed : Vector3.down * this.fallSpeed);
         }
-
     }
 
     private void CheckMovement()
@@ -117,7 +116,6 @@ public class BirdController : MonoBehaviour
     private void Init()
     {
         this.rigidBody = this.GetComponent<Rigidbody>();
-        this.GameCamera = this.GameManager.camera;
         this.rigidBody.useGravity = false;
         this.Reset();
     }
