@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
 
     private const int PIPE_DISTANCE = 8;
     private const float PIPE_HEIGHT = 4f;
-    private const int PIPE_COUNT = 5;
+    private const int PIPE_COUNT = 3;
 
     #endregion
 
