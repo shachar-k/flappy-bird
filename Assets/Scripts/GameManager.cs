@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
 
     private const int PIPE_DISTANCE = 8;
     private const float PIPE_HEIGHT = 4f;
+    private const int PIPE_COUNT = 5;
 
     #endregion
 
@@ -20,9 +21,9 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     public Camera camera;
     [SerializeField]
-    public GameObject scoreText; 
-    [SerializeField] 
-    public GameObject titleText;  
+    public GameObject scoreText;
+    [SerializeField]
+    public GameObject titleText;
     private List<GameObject> pipes = new List<GameObject>();
 
     #endregion
@@ -51,7 +52,7 @@ public class GameManager : MonoBehaviour
 
     void FixedUpdate()
     {
-         if(this.GameState == GameStateEnum.End && Time.time - this.GameOverTime > 3)
+        if (this.GameState == GameStateEnum.End && Time.time - this.GameOverTime > 3)
         {
             this.GameState = GameStateEnum.Start;
             this.bird.SetActive(false);
@@ -108,19 +109,24 @@ public class GameManager : MonoBehaviour
     {
         this.Score++;
         Debug.Log($"Score: {this.Score}, High Score: {this.HighScore}");
-        this.SpawnPipe(this.pipes.Count);
+        this.SpawnPipe(PIPE_COUNT + this.Score - 1);
         SetText(this.scoreText, $"Score: {this.Score}");
 
-        if (this.Score > 5)
+        if (this.Score > PIPE_COUNT)
         {
             Destroy(this.pipes[0]);
             this.pipes.RemoveAt(0);
         }
     }
 
+    public static bool CheckTouch()
+    {
+        return Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began|| Input.GetMouseButtonDown(0);
+    }
+    
     private void CheckStart()
     {
-        if (this.GameState == GameStateEnum.Start && Input.GetKeyDown(KeyCode.Space))
+        if (this.GameState == GameStateEnum.Start && (Input.GetKeyDown(KeyCode.Space) || CheckTouch()))
         {
             this.SpawnPipes();
             this.bird.SetActive(true);
@@ -132,9 +138,10 @@ public class GameManager : MonoBehaviour
         }
     }
 
+
     private void SpawnPipes()
     {
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < PIPE_COUNT; i++)
         {
             SpawnPipe(i);
         }
@@ -154,10 +161,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
-       private void PrepareForStart()
+    private void PrepareForStart()
     {
         this.scoreText.SetActive(false);
         this.titleText.SetActive(true);
         SetText(this.titleText, "Press Space to Start");
     }
+
+
 }
