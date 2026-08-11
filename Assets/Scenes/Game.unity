@@ -164,6 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 690b28424fcdd214a928ef64d30fb046, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  PIPE_DISTANCE: 10
   bird: {fileID: 982572055}
   pipePrefab: {fileID: 2722897179208261601, guid: 24b1106698e5ed347b46ddbbbabd0f0b, type: 3}
   camera: {fileID: 383514365}
@@ -544,9 +545,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2885c17bd5e0a68498ccb18311735a85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fallSpeed: 5
-  jumpSpeed: 5
-  initailPosition: {x: -5, y: 0, z: 0}
+  fallSpeed: 7
+  jumpSpeed: 7
+  rightSpeed: 6
+  initailPosition: {x: -10, y: 0, z: 0}
 --- !u!54 &982572060
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1003,7 +1005,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1845970287875306196, guid: bff5502b6a5dac948b7a81872e72e586, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

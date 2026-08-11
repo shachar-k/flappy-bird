@@ -7,13 +7,14 @@ public class GameManager : MonoBehaviour
 {
     #region Consts
 
-    private const int PIPE_DISTANCE = 8;
     private const float PIPE_HEIGHT = 4f;
     private const int PIPE_COUNT = 3;
 
     #endregion
 
     #region DataMembers
+    [SerializeField]
+    private int PIPE_DISTANCE = 13;
     [SerializeField]
     public GameObject bird;
     [SerializeField]
