@@ -7,13 +7,14 @@ public class GameManager : MonoBehaviour
 {
     #region Consts
 
-    private const int PIPE_DISTANCE = 8;
-    private const float PIPE_HEIGHT = 4f;
-    private const int PIPE_COUNT = 5;
+    private const float PIPE_HEIGHT = 5f;
+    private const int PIPE_COUNT = 3;
 
     #endregion
 
     #region DataMembers
+    [SerializeField]
+    private int PIPE_DISTANCE = 13;
     [SerializeField]
     public GameObject bird;
     [SerializeField]
@@ -149,7 +150,8 @@ public class GameManager : MonoBehaviour
 
     private void SpawnPipe(int i)
     {
-        GameObject pipe = Instantiate(this.pipePrefab, new Vector3(this.bird.GetComponent<BirdController>().initailPosition.x + 10 + (i * PIPE_DISTANCE), Random.Range(-PIPE_HEIGHT, PIPE_HEIGHT), 0), Quaternion.identity);
+        Bounds bounds = this.GetCameraBounds(this.transform.position.z);
+        GameObject pipe = Instantiate(this.pipePrefab, new Vector3(this.bird.GetComponent<BirdController>().initailPosition.x + 10 + (i * PIPE_DISTANCE), Random.Range(Mathf.Max(-PIPE_HEIGHT, bounds.min.y), Mathf.Min(PIPE_HEIGHT, bounds.max.y)), 0), Quaternion.identity);
         this.pipes.Add(pipe);
     }
 

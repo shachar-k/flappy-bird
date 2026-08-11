@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider), typeof(Rigidbody))]
@@ -10,9 +11,12 @@ public class BirdController : MonoBehaviour
     #region DataMember
 
     [SerializeField]
-    private float fallSpeed = 5;
+    private float fallSpeed = 6;
     [SerializeField]
-    private float jumpSpeed = 4;
+    private float jumpSpeed = 6;
+    [SerializeField]
+    private int rightSpeed = 6;
+
     public Vector3 initailPosition = new Vector3(-5, 0, 0);
     private bool isJumping = false;
     private Rigidbody rigidBody;
@@ -23,6 +27,7 @@ public class BirdController : MonoBehaviour
 
     public GameManager GameManager { get; set; }
     private float JumpStartTime { get; set; } = 0;
+    private float FallStartTime { get; set; } = 0;
     private float lastScoreTime { get; set; } = 0;
     #endregion
 
@@ -69,11 +74,11 @@ public class BirdController : MonoBehaviour
 
         Bounds cameraBounds = this.GameManager.GetCameraBounds(this.transform.position.z);
         Bounds birdBounds = this.GetComponent<Collider>().bounds;
-        Vector3 right = Vector3.right *3;
+        Vector3 right = Vector3.right * rightSpeed;
 
         if (birdBounds.min.y > cameraBounds.max.y)
         {
-            this.rigidBody.linearVelocity = right + (Vector3.down * this.fallSpeed);
+            this.rigidBody.linearVelocity = right + FallCalc();
         }
         else if (birdBounds.max.y < cameraBounds.min.y)
         {
@@ -81,8 +86,23 @@ public class BirdController : MonoBehaviour
         }
         else
         {
-            this.rigidBody.linearVelocity = right + (this.isJumping ? Vector3.up * this.jumpSpeed : Vector3.down * this.fallSpeed);
+            this.rigidBody.linearVelocity = right + (this.isJumping ?  Vector3.up * this.jumpSpeed * CalculateTimeSpeedJump() : FallCalc());
         }
+    }
+
+    private Vector3 FallCalc()
+    {
+        return Vector3.down * CalculateTimeSpeedFall() * this.fallSpeed;
+    }
+
+    private float CalculateTimeSpeedFall()
+    {
+        return Mathf.Pow(Mathf.Min(Time.time - this.FallStartTime, 1f), 2);
+    }
+
+    private float CalculateTimeSpeedJump()
+    {
+        return Mathf.Sin((Time.time - this.JumpStartTime) * 10)* 3;
     }
 
     private void CheckMovement()
