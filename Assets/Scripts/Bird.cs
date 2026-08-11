@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider), typeof(Rigidbody))]
@@ -85,18 +86,23 @@ public class BirdController : MonoBehaviour
         }
         else
         {
-            this.rigidBody.linearVelocity = right + (this.isJumping ?  Vector3.up * this.jumpSpeed * CalculateTimeSpeed(this.JumpStartTime) : FallCalc());
+            this.rigidBody.linearVelocity = right + (this.isJumping ?  Vector3.up * this.jumpSpeed * CalculateTimeSpeedJump() : FallCalc());
         }
     }
 
     private Vector3 FallCalc()
     {
-        return Vector3.down * Mathf.Min(Time.time - this.FallStartTime , 1f) * this.fallSpeed;
+        return Vector3.down * CalculateTimeSpeedFall() * this.fallSpeed;
     }
 
-    private float CalculateTimeSpeed(float startTime = 0)
+    private float CalculateTimeSpeedFall()
     {
-        return  Mathf.Sin((Time.time - startTime) * 10) * 3;
+        return Mathf.Pow(Mathf.Min(Time.time - this.FallStartTime, 1f), 2);
+    }
+
+    private float CalculateTimeSpeedJump()
+    {
+        return Mathf.Sin((Time.time - this.JumpStartTime) * 10)* 3;
     }
 
     private void CheckMovement()
