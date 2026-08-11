@@ -87,7 +87,7 @@ public class BirdController : MonoBehaviour
 
     private void CheckMovement()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) || GameManager.CheckTouch())
         {
             this.isJumping = true;
             this.JumpStartTime = Time.time;

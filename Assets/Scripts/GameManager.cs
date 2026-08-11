@@ -20,9 +20,9 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     public Camera camera;
     [SerializeField]
-    public GameObject scoreText; 
-    [SerializeField] 
-    public GameObject titleText;  
+    public GameObject scoreText;
+    [SerializeField]
+    public GameObject titleText;
     private List<GameObject> pipes = new List<GameObject>();
 
     #endregion
@@ -51,7 +51,7 @@ public class GameManager : MonoBehaviour
 
     void FixedUpdate()
     {
-         if(this.GameState == GameStateEnum.End && Time.time - this.GameOverTime > 3)
+        if (this.GameState == GameStateEnum.End && Time.time - this.GameOverTime > 3)
         {
             this.GameState = GameStateEnum.Start;
             this.bird.SetActive(false);
@@ -118,9 +118,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public static bool CheckTouch()
+    {
+        return Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began|| Input.GetMouseButtonDown(0);
+    }
+    
     private void CheckStart()
     {
-        if (this.GameState == GameStateEnum.Start && Input.GetKeyDown(KeyCode.Space))
+        if (this.GameState == GameStateEnum.Start && (Input.GetKeyDown(KeyCode.Space) || CheckTouch()))
         {
             this.SpawnPipes();
             this.bird.SetActive(true);
@@ -131,6 +136,7 @@ public class GameManager : MonoBehaviour
             SetText(this.scoreText, "Score: 0");
         }
     }
+
 
     private void SpawnPipes()
     {
@@ -154,10 +160,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
-       private void PrepareForStart()
+    private void PrepareForStart()
     {
         this.scoreText.SetActive(false);
         this.titleText.SetActive(true);
         SetText(this.titleText, "Press Space to Start");
     }
+
+
 }
