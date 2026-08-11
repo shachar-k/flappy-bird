@@ -178,12 +178,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 741148708120277815}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 623320b5f4562cb45b883c36b626c686, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 20.114647
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 623320b5f4562cb45b883c36b626c686, type: 3}
       propertyPath: m_LocalScale.y
       value: 22.6
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 623320b5f4562cb45b883c36b626c686, type: 3}
       propertyPath: m_LocalScale.z
-      value: 39.7
+      value: 58.920288
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 623320b5f4562cb45b883c36b626c686, type: 3}
       propertyPath: m_LocalPosition.x
@@ -191,7 +195,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 623320b5f4562cb45b883c36b626c686, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.46
+      value: 2.58
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 623320b5f4562cb45b883c36b626c686, type: 3}
       propertyPath: m_LocalPosition.z
@@ -285,12 +289,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 741148708120277815}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 623320b5f4562cb45b883c36b626c686, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 19.570807
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 623320b5f4562cb45b883c36b626c686, type: 3}
       propertyPath: m_LocalScale.y
       value: 21.202324
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 623320b5f4562cb45b883c36b626c686, type: 3}
       propertyPath: m_LocalScale.z
-      value: 42.8
+      value: 56.03376
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 623320b5f4562cb45b883c36b626c686, type: 3}
       propertyPath: m_LocalPosition.x
