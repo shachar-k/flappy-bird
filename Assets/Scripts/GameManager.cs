@@ -64,7 +64,7 @@ public class GameManager : MonoBehaviour
 
         Vector3 prevPos = this.camera.transform.position;
         Vector3 newPos = new(this.bird.transform.position.x, prevPos.y, prevPos.z);
-        this.camera.transform.position = newPos;
+        this.camera.transform.position = newPos + new Vector3(5, 0, 0);
     }
 
     public bool IsRunning()
@@ -154,7 +154,7 @@ public class GameManager : MonoBehaviour
     private void SpawnPipe(int i)
     {
         Bounds bounds = this.GetCameraBounds(this.transform.position.z);
-        GameObject pipe = Instantiate(this.pipePrefab, new Vector3(this.bird.GetComponent<BirdController>().initailPosition.x + 10 + (i * PIPE_DISTANCE), Random.Range(Mathf.Max(-PIPE_HEIGHT, bounds.min.y), Mathf.Min(PIPE_HEIGHT, bounds.max.y)), 0), Quaternion.identity);
+        GameObject pipe = Instantiate(this.pipePrefab, new Vector3(this.bird.GetComponent<BirdController>().initailPosition.x + 15 + (i * PIPE_DISTANCE), Random.Range(-PIPE_HEIGHT, PIPE_HEIGHT) -10, 0), Quaternion.identity);
         this.pipes.Add(pipe);
     }
 
