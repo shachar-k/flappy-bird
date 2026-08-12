@@ -4,20 +4,23 @@ using UnityEngine;
 [RequireComponent(typeof(Collider), typeof(Rigidbody))]
 public class BirdController : MonoBehaviour
 {
+    #region Consts
     private const float JUMP_DURATION = 0.4f;
     private const string PIPE_TAG = "Pipe";
     private const string SCORE_TAG = "score";
 
-    #region DataMember
+    private const float MAX_ROTATION = 0.5F;
+    #endregion
 
+    #region DataMember 
+    [SerializeField]
+    public Vector3 initailPosition = new Vector3(-5, 0, 0);
     [SerializeField]
     private float fallSpeed = 6;
     [SerializeField]
     private float jumpSpeed = 6;
     [SerializeField]
     private int rightSpeed = 6;
-
-    public Vector3 initailPosition = new Vector3(-5, 0, 0);
     private bool isJumping = false;
     private Rigidbody rigidBody;
 
@@ -26,6 +29,7 @@ public class BirdController : MonoBehaviour
     #region Properties
 
     public GameManager GameManager { get; set; }
+    private AudioManager AudioManager { get; set; }
     private float JumpStartTime { get; set; } = 0;
     private float FallStartTime { get; set; } = 0;
     private float lastScoreTime { get; set; } = 0;
@@ -35,12 +39,13 @@ public class BirdController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Init();
+        this.AudioManager = this.GetComponentInParent<AudioManager>();
+        this.Init();
     }
 
     void Awake()
     {
-        Init();
+        this.Init();
     }
 
     // Update is called once per frame
@@ -75,19 +80,33 @@ public class BirdController : MonoBehaviour
         Bounds cameraBounds = this.GameManager.GetCameraBounds(this.transform.position.z);
         Bounds birdBounds = this.GetComponent<Collider>().bounds;
         Vector3 right = Vector3.right * rightSpeed;
+        Vector3 velocity = right;
 
         if (birdBounds.min.y > cameraBounds.max.y)
         {
-            this.rigidBody.linearVelocity = right + FallCalc();
+            velocity += FallCalc();
         }
         else if (birdBounds.max.y < cameraBounds.min.y)
         {
-            this.GameManager.GameOver();
+            this.GameOver();
+        }
+        else if(isJumping)
+        {
+            this.AudioManager.PlayOnce(this.AudioManager.jumpAudio, JUMP_DURATION);
+            velocity += Vector3.up * CalculateTimeSpeedJump() * this.jumpSpeed;
         }
         else
         {
-            this.rigidBody.linearVelocity = right + (this.isJumping ?  Vector3.up * this.jumpSpeed * CalculateTimeSpeedJump() : FallCalc());
+            velocity += FallCalc();
         }
+
+        this.rigidBody.linearVelocity = velocity;
+        this.rigidBody.MoveRotation(Quaternion.Euler(0, 0, Mathf.Clamp(velocity.y * MAX_ROTATION * 0.1f, -MAX_ROTATION, MAX_ROTATION) * Mathf.Rad2Deg));
+    }
+
+    private void GameOver()
+    {
+        this.GameManager.GameOver();
     }
 
     private Vector3 FallCalc()
@@ -102,7 +121,7 @@ public class BirdController : MonoBehaviour
 
     private float CalculateTimeSpeedJump()
     {
-        return Mathf.Sin((Time.time - this.JumpStartTime) * 10)* 3;
+        return Mathf.Sin((Time.time - this.JumpStartTime) * 10) * 3;
     }
 
     private void CheckMovement()
@@ -124,7 +143,7 @@ public class BirdController : MonoBehaviour
 
         if (other.gameObject.CompareTag(PIPE_TAG)) // Hit pipe
         {
-            this.GameManager.GameOver();
+            this.GameOver();
         }
         else if (other.gameObject.CompareTag(SCORE_TAG) && Time.time - this.lastScoreTime > 1f) // after pipe
         {

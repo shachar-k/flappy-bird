@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
 
     private const float PIPE_HEIGHT = 5f;
     private const int PIPE_COUNT = 3;
+    private const string ENTER_GAME_TEXT = "Press space/ tap to Start";
+    private const string BASE_SCORE_TEXT = "Score: 0";
 
     #endregion
 
@@ -30,6 +32,7 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Properties
+    private AudioManager AudioManager{get;set;}
 
     private int Score { get; set; } = 0;
     private int HighScore { get; set; } = 0;
@@ -41,8 +44,8 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         this.bird.GetComponent<BirdController>().GameManager = this;
-        this.GetComponent<Canvas>().worldCamera = this.camera;
-        PrepareForStart();
+        this.AudioManager = this.GetComponent<AudioManager>();
+        PrepareForStart();  
     }
 
     // Update is called once per frame
@@ -62,7 +65,7 @@ public class GameManager : MonoBehaviour
 
         Vector3 prevPos = this.camera.transform.position;
         Vector3 newPos = new(this.bird.transform.position.x, prevPos.y, prevPos.z);
-        this.camera.transform.position = newPos;
+        this.camera.transform.position = newPos + new Vector3(5, 0, 0);
     }
 
     public bool IsRunning()
@@ -93,6 +96,7 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        this.AudioManager.PlayOnce(this.AudioManager.DeathAudio);
         this.GameState = GameStateEnum.End;
         this.bird.GetComponent<BirdController>().Reset();
         this.pipes.ForEach(pipe => Destroy(pipe));
@@ -129,13 +133,13 @@ public class GameManager : MonoBehaviour
     {
         if (this.GameState == GameStateEnum.Start && (Input.GetKeyDown(KeyCode.Space) || CheckTouch()))
         {
-            this.SpawnPipes();
             this.bird.SetActive(true);
             this.GameState = GameStateEnum.Running;
             this.bird.GetComponent<BirdController>().SetGravity();
             this.scoreText.SetActive(true);
             this.titleText.SetActive(false);
-            SetText(this.scoreText, "Score: 0");
+            SetText(this.scoreText, BASE_SCORE_TEXT);
+            this.SpawnPipes();
         }
     }
 
@@ -151,7 +155,7 @@ public class GameManager : MonoBehaviour
     private void SpawnPipe(int i)
     {
         Bounds bounds = this.GetCameraBounds(this.transform.position.z);
-        GameObject pipe = Instantiate(this.pipePrefab, new Vector3(this.bird.GetComponent<BirdController>().initailPosition.x + 10 + (i * PIPE_DISTANCE), Random.Range(Mathf.Max(-PIPE_HEIGHT, bounds.min.y), Mathf.Min(PIPE_HEIGHT, bounds.max.y)), 0), Quaternion.identity);
+        GameObject pipe = Instantiate(this.pipePrefab, new Vector3(this.bird.GetComponent<BirdController>().initailPosition.x + 15 + (i * PIPE_DISTANCE), Random.Range(-PIPE_HEIGHT, PIPE_HEIGHT) -10, 0), Quaternion.identity);
         this.pipes.Add(pipe);
     }
 
@@ -167,7 +171,7 @@ public class GameManager : MonoBehaviour
     {
         this.scoreText.SetActive(false);
         this.titleText.SetActive(true);
-        SetText(this.titleText, "Press Space to Start");
+        SetText(this.titleText, ENTER_GAME_TEXT);
     }
 
 
