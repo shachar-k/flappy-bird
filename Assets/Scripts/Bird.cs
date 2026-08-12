@@ -8,6 +8,8 @@ public class BirdController : MonoBehaviour
     private const float JUMP_DURATION = 0.4f;
     private const string PIPE_TAG = "Pipe";
     private const string SCORE_TAG = "score";
+
+    private const float MAX_ROTATION = 0.5F;
     #endregion
 
     #region DataMember 
@@ -27,7 +29,6 @@ public class BirdController : MonoBehaviour
     #region Properties
 
     public GameManager GameManager { get; set; }
-
     private AudioManager AudioManager { get; set; }
     private float JumpStartTime { get; set; } = 0;
     private float FallStartTime { get; set; } = 0;
@@ -100,6 +101,7 @@ public class BirdController : MonoBehaviour
         }
 
         this.rigidBody.linearVelocity = velocity;
+        this.rigidBody.MoveRotation(Quaternion.Euler(0, 0, Mathf.Clamp(velocity.y * MAX_ROTATION * 0.1f, -MAX_ROTATION, MAX_ROTATION) * Mathf.Rad2Deg));
     }
 
     private void GameOver()
