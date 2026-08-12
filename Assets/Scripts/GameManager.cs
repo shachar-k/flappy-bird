@@ -44,7 +44,6 @@ public class GameManager : MonoBehaviour
         this.bird.GetComponent<BirdController>().GameManager = this;
         this.AudioManager = this.GetComponent<AudioManager>();
         PrepareForStart();  
-        this.GetComponentInParent<Canvas>().worldCamera = this.camera;
     }
 
     // Update is called once per frame

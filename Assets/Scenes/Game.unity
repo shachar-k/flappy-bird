@@ -283,6 +283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   jumpAudio: {fileID: 8300000, guid: a680db0ffbf2fa14e8cb911ac7440cf5, type: 3}
   DeathAudio: {fileID: 8300000, guid: bbab08c84e3338f46bb8539a6b767f44, type: 3}
+  BackgroundAudio: {fileID: 8300000, guid: 4e6178b9a2041ea4cbafe21abc4585a2, type: 3}
 --- !u!1 &260477328
 GameObject:
   m_ObjectHideFlags: 0
