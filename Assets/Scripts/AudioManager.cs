@@ -14,7 +14,6 @@ public class AudioManager : MonoBehaviour
     private AudioSource AudioSource { get; set; }
     private float StartTime { get; set; } = 0;
     private float EndTime { get; set; } = 0;
-    private bool HasPlayedAudio { get; set; } = false;
     private AudioClip CurrentAudioClip { get; set; }
 
     #endregion
@@ -32,14 +31,13 @@ public class AudioManager : MonoBehaviour
             this.CurrentAudioClip = audioClip;
             this.StartTime = Time.time;
             this.EndTime = endTime;
-            this.HasPlayedAudio = true; 
             this.AudioSource.PlayOneShot(audioClip);
         }
         else if (Time.time - this.StartTime > this.EndTime)
         {
             this.EndTime = 0;
             this.StartTime = 0;
-            this.HasPlayedAudio = false;
+            this.CurrentAudioClip = null;
         }
     }
 }
