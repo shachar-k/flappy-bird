@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
 
     private const float PIPE_HEIGHT = 5f;
     private const int PIPE_COUNT = 3;
+    private const string ENTER_GAME_TEXT = "Press space/ tap to Start";
+    private const string BASE_SCORE_TEXT = "Score: 0";
 
     #endregion
 
@@ -136,7 +138,7 @@ public class GameManager : MonoBehaviour
             this.bird.GetComponent<BirdController>().SetGravity();
             this.scoreText.SetActive(true);
             this.titleText.SetActive(false);
-            SetText(this.scoreText, "Score: 0");
+            SetText(this.scoreText, BASE_SCORE_TEXT);
             this.SpawnPipes();
         }
     }
@@ -169,7 +171,7 @@ public class GameManager : MonoBehaviour
     {
         this.scoreText.SetActive(false);
         this.titleText.SetActive(true);
-        SetText(this.titleText, "Press Space to Start");
+        SetText(this.titleText, ENTER_GAME_TEXT);
     }
 
 

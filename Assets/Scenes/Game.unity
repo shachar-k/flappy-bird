@@ -660,8 +660,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   initailPosition: {x: -24, y: 0, z: 0}
-  fallSpeed: 9
-  jumpSpeed: 7.5
+  fallSpeed: 15.37
+  jumpSpeed: 9.6
   rightSpeed: 6
 --- !u!54 &982572060
 Rigidbody:
