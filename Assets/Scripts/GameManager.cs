@@ -30,6 +30,7 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Properties
+    private AudioManager AudioManager{get;set;}
 
     private int Score { get; set; } = 0;
     private int HighScore { get; set; } = 0;
@@ -41,8 +42,9 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         this.bird.GetComponent<BirdController>().GameManager = this;
-        this.GetComponent<Canvas>().worldCamera = this.camera;
-        PrepareForStart();
+        this.AudioManager = this.GetComponent<AudioManager>();
+        PrepareForStart();  
+        this.GetComponentInParent<Canvas>().worldCamera = this.camera;
     }
 
     // Update is called once per frame
@@ -93,6 +95,7 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        this.AudioManager.PlayOnce(this.AudioManager.DeathAudio);
         this.GameState = GameStateEnum.End;
         this.bird.GetComponent<BirdController>().Reset();
         this.pipes.ForEach(pipe => Destroy(pipe));
@@ -129,13 +132,13 @@ public class GameManager : MonoBehaviour
     {
         if (this.GameState == GameStateEnum.Start && (Input.GetKeyDown(KeyCode.Space) || CheckTouch()))
         {
-            this.SpawnPipes();
             this.bird.SetActive(true);
             this.GameState = GameStateEnum.Running;
             this.bird.GetComponent<BirdController>().SetGravity();
             this.scoreText.SetActive(true);
             this.titleText.SetActive(false);
             SetText(this.scoreText, "Score: 0");
+            this.SpawnPipes();
         }
     }
 
